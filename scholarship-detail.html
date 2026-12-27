@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scholarship Detail - StudyPK</title><link rel="stylesheet" href="style.css">
+</head><body>
+<div class="jhead"><a href="scholarships.html" class="back">‹</a><div><h1>Scholarship</h1><p>Apply Online</p></div></div>
+<div class="job"><div class="logo">🎓</div><div class="jinfo">
+<b id="title">Scholarship</b><p>StudyPK Verified ✔️</p>
+<span class="amount">👛 Full Funding / Stipend</span> <span class="deadline">📅 Deadline: 15 Aug 2025</span>
+</div></div>
+<h3>Eligibility</h3>
+<p>Matric / Inter mein kam az kam 60% marks hon. Need based students ko pehle chance milega.</p>
+<h3>Apply Form</h3>
+<input class="search" id="name" placeholder="Apna naam likho" style="width:100%;margin:8px 0">
+<input class="search" placeholder="Mobile number likho" style="width:100%;margin:8px 0">
+<input class="search" placeholder="Class / Degree likho" style="width:100%;margin:8px 0">
+<button class="apply" style="width:100%;padding:16px;margin-top:12px" onclick="applyNow()">Apply Now ✅</button>
+<p id="msg" style="color:green;font-weight:bold"></p>
+<div class="nav"><a href="index.html">🏠<br>Home</a><a href="jobs.html">💼<br>Jobs</a><a href="scholarships.html">🎓<br>Scholarships</a><span>👤<br>Profile</span></div>
+<script>
+let p=new URLSearchParams(location.search);
+document.getElementById('title').innerText=p.get('name')||'Scholarship';
+function applyNow(){
+let n=document.getElementById('name').value;
+if(n==''){alert('Pehle naam likho');return;}
+document.getElementById('msg').innerText='✅ Mubarak ho '+n+'! Tumhari scholarship application submit ho gayi hai.';
+}
+</script>
+</body></html>
