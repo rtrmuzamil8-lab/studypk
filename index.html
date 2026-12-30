@@ -2,12 +2,34 @@
 <html><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>StudyPK</title><link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
 </head><body>
-<div class="top"><h2>📚 Study<span>PK</span></h2><div>🔍 🔔 <a href="profile.html">👤</a></div></div>
+<div class="top"><h2>📚 Study<span>PK</span></h2><div><button onclick="focusSearch()" style="background:none;border:none;font-size:20px;cursor:pointer;">🔍</button><button onclick="showNotifications()" style="background:none;border:none;font-size:20px;cursor:pointer;">🔔</button> <a href="profile.html">👤</a></div></div>
+
+<div id="notiBox" style="display:none;background:white;border:1px solid #ddd;border-radius:12px;padding:12px;margin:10px;">
+  <b>🔔 Notifications</b>
+  <p>💼 New Govt Jobs are available</p>
+  <p>🎓 HEC Scholarships are open</p>
+  <p>📓 New Notes are uploaded</p>
+  <button onclick="showNotifications()">Close</button>
+</div>
+
 <p class="hello">Assalam-o-Alaikum, 👋</p>
-<div class="row"><h1>Muzammil Saleem</h1><b class="streak">🔥 12 Day Streak</b></div>
-<p class="sub">Class 12th • Pre-Medical • Punjab Board</p>
-<div class="searchrow"><input class="search" placeholder="🔍 Search jobs, notes, papers..."><button class="filter">⚙️</button></div>
+<div class="row"><h1>Welcome, Student</h1><b class="streak">🔥 12 Day Streak</b></div>
+<p class="sub">Jobs • Scholarships • Notes • Past Papers</p>
+<div class="searchrow"><input class="search" id="searchBox" oninput="searchJob()" onkeydown="if(event.key==='Enter')goSearch()" placeholder="🔍 Search jobs, notes, papers..."><button class="filter" onclick="showFilter()">⚙️</button></div>
+
+<div id="filterBox" style="display:none;background:white;border:1px solid #ddd;border-radius:12px;padding:12px;margin:10px;">
+  <b>Filter</b><br><br>
+  <button onclick="setFilter('')">All</button>
+  <button onclick="setFilter('jobs')">💼 Jobs</button>
+  <button onclick="setFilter('notes')">📓 Notes</button>
+  <button onclick="setFilter('papers')">📄 Papers</button>
+  <button onclick="setFilter('scholarships')">🎓 Scholarships</button>
+  <button onclick="setFilter('result')">📋 Result</button>
+  <button onclick="setFilter('date')">📅 Date Sheet</button>
+</div>
+
 <div class="banner"><h2>Find Your Future</h2><p>Latest Jobs, Scholarships<br>& Opportunities</p><a href="jobs.html"><button>Explore Now →</button></a><span class="boy">🎓</span></div>
 <div class="row"><h3>Quick Access</h3><a href="all.html">See All ›</a></div>
 <div class="grid">
@@ -17,7 +39,7 @@
 <a href="past-papers.html" class="card c4"><div class="icon i4">📄</div>Past Papers<small>Board Papers</small></a>
 <a href="current-affairs.html" class="card c5"><div class="icon i5">🌐</div>Current Affairs<small>Daily Updates</small></a>
 <a href="result-check.html" class="card c6"><div class="icon i6">📋</div>Result Check<small>Board Results</small></a>
-<a href="date-sheet.html" class="card c7"><div class="icon i7">📅</div>Date Sheet<small>Exam 2025</small></a>
+<a href="date-sheet.html" class="card c7"><div class="icon i7">📅</div>Date Sheet<small>Latest Exams</small></a>
 <a href="all.html" class="card c8"><div class="icon i8">⊞</div>All<small>View More →</small></a>
 </div>
 <div class="row"><h3>Recommended For You</h3><a href="all.html">View All ›</a></div>
@@ -25,5 +47,51 @@
 <a href="jobs.html" class="recard"><div class="rimg r1">Latest<br>Govt Jobs</div><b>Current Govt Jobs</b><small>Apply Online</small></a>
 <a href="scholarships.html" class="recard"><div class="rimg r2">HEC<br>Scholarships</div><b>Fully Funded Scholarships</b><small>Apply Online</small></a>
 </div>
+
+<div style="text-align:center;padding:20px 10px 90px;color:#666;font-size:13px;">
+  <p>StudyPK is not a government app. Jobs and scholarships are for information only. Always apply from the official website.</p>
+  <a href="privacy.html">Privacy Policy</a> |
+  <a href="delete-account.html">Delete Account</a>
+  <p>Contact: rtrmuzamil8@gmail.com</p>
+</div>
+
 <div class="nav"><a href="index.html">🏠<br>Home</a><a href="jobs.html">💼<br>Jobs</a><a href="scholarships.html" class="mid">🎓</a><a href="notes.html">📖<br>Notes</a><a href="profile.html">👤<br>Profile</a></div>
+
+<script>
+function focusSearch(){
+  let q = prompt("What do you want to search?\nWrite: jobs, notes, papers, scholarships");
+  if(q === null || q.trim() === "") return;
+  document.getElementById("searchBox").value = q;
+  searchJob(); goSearch();
+}
+function showNotifications(){
+  let box = document.getElementById("notiBox");
+  box.style.display = box.style.display === "none" ? "block" : "none";
+}
+function showFilter(){
+  let box = document.getElementById("filterBox");
+  box.style.display = box.style.display === "none" ? "block" : "none";
+}
+function setFilter(q){
+  document.getElementById("searchBox").value = q;
+  searchJob();
+  document.getElementById("filterBox").style.display = "none";
+}
+function searchJob(){
+  let q=document.getElementById("searchBox").value.toLowerCase().trim();
+  document.querySelectorAll(".card,.recard").forEach(function(el){
+    el.style.display=el.innerText.toLowerCase().includes(q)?"":"none";
+  });
+}
+function goSearch(){
+  let q=document.getElementById("searchBox").value.toLowerCase();
+  if(q.includes("note")) location.href="notes.html";
+  else if(q.includes("paper")) location.href="past-papers.html";
+  else if(q.includes("scholar")) location.href="scholarships.html";
+  else if(q.includes("result")) location.href="result-check.html";
+  else if(q.includes("date")) location.href="date-sheet.html";
+  else if(q.includes("current")) location.href="current-affairs.html";
+  else if(q.includes("job")) location.href="jobs.html";
+}
+</script>
 </body></html>
