@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entry Tests - StudyPK</title><link rel="stylesheet" href="style.css">
+</head><body>
+<div class="top"><h2>📝 Entry <span>Tests</span></h2><a href="index.html">🏠</a></div>
+
+<div id="listScreen" style="padding:15px 10px 90px;">
+  <p class="sub">Select a test</p>
+  <div id="testList"></div>
+</div>
+
+<div id="detailScreen" style="display:none;padding:15px 10px 90px;">
+  <button onclick="goBack()" style="background:none;border:none;font-size:16px;cursor:pointer;padding:0 0 10px;">⬅ Back</button>
+  <h3 id="testName"></h3>
+  <div id="testDetail" style="background:white;border:1px solid #ddd;border-radius:12px;padding:15px;line-height:1.8;"></div>
+</div>
+
+<div class="nav"><a href="index.html">🏠<br>Home</a><a href="jobs.html">💼<br>Jobs</a><a href="scholarships.html" class="mid">🎓</a><a href="notes.html">📖<br>Notes</a><a href="profile.html">👤<br>Profile</a></div>
+
+<style>
+.test{display:flex;justify-content:space-between;align-items:center;background:white;border:1px solid #ddd;border-radius:12px;padding:15px;margin-bottom:10px;cursor:pointer;}
+.test b{font-size:16px;}
+.test small{color:#666;display:block;}
+.open{background:#16a34a;color:white;padding:8px 14px;border-radius:20px;font-size:14px;}
+</style>
+
+<script>
+let tests = [
+  {name:"MDCAT", short:"For MBBS and BDS admission", detail:"<b>For:</b> MBBS / BDS<br><b>Subjects:</b> Biology, Chemistry, Physics, English, Logical Reasoning<br><b>Total MCQs:</b> 180<br><b>Time:</b> 3 hours"},
+  {name:"ECAT", short:"For engineering admission", detail:"<b>For:</b> Engineering (UET)<br><b>Subjects:</b> Physics, Chemistry / Computer, Math, English<br><b>Total MCQs:</b> 100<br><b>Time:</b> 100 minutes"},
+  {name:"NET", short:"For NUST admission", detail:"<b>For:</b> NUST University<br><b>Subjects:</b> Math, Physics, English, Intelligence<br><b>Total MCQs:</b> 200<br><b>Time:</b> 3 hours"},
+  {name:"LAT", short:"For LLB admission", detail:"<b>For:</b> LLB (Law)<br><b>Subjects:</b> English, General Knowledge, Urdu, Islamiyat, Pak Studies, Math<br><b>Total Marks:</b> 100"},
+  {name:"GAT", short:"For MS / MPhil admission", detail:"<b>For:</b> MS / MPhil<br><b>Subjects:</b> English, Math, Analytical Reasoning<br><b>Total MCQs:</b> 100<br><b>Time:</b> 2 hours"},
+  {name:"HAT", short:"For HEC scholarships", detail:"<b>For:</b> HEC Scholarships / MS<br><b>Subjects:</b> English, Math, Analytical Reasoning<br><b>Total MCQs:</b> 100"},
+  {name:"University Entry Test", short:"For university admission", detail:"<b>For:</b> University Admission<br><b>Subjects:</b> English, Math, General Knowledge<br><b>Note:</b> Har university ka test alag hota ha"}
+];
+
+let html = "";
+tests.forEach(function(t, i){
+  html += '<div class="test" onclick="openTest(' + i + ')">'
+        + '<span><b>' + t.name + '</b><small>' + t.short + '</small></span>'
+        + '<span class="open">Open ›</span></div>';
+});
+document.getElementById("testList").innerHTML = html;
+
+function openTest(i){
+  document.getElementById("listScreen").style.display = "none";
+  document.getElementById("detailScreen").style.display = "block";
+  document.getElementById("testName").innerText = tests[i].name;
+  document.getElementById("testDetail").innerHTML = tests[i].detail;
+  window.scrollTo(0,0);
+}
+
+function goBack(){
+  document.getElementById("detailScreen").style.display = "none";
+  document.getElementById("listScreen").style.display = "block";
+}
+</script>
+</body></html>
