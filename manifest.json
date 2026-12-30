@@ -1,31 +1,20 @@
 {
-  "name": "Study & Jobs Pakistan",
-  "short_name": "Jobs Pakistan",
-  "start_url": ".",
-  "scope": ".",
+  "name": "StudyPK",
+  "short_name": "StudyPK",
+  "start_url": "./index.html",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#ffffff",
-  "theme_color": "#0a7a42",
-  "description": "Find Jobs, Scholarships & Notes in Pakistan",
+  "theme_color": "#16a34a",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/3135/3135755.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "https://cdn-icons-png.flaticon.com/512/3135/3135755.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/3135/3135755.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "type": "image/png"
     }
   ]
 }
