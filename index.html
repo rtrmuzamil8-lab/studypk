@@ -57,6 +57,8 @@
 
 <div class="nav"><a href="index.html">🏠<br>Home</a><a href="jobs.html">💼<br>Jobs</a><a href="scholarships.html" class="mid">🎓</a><a href="notes.html">📖<br>Notes</a><a href="profile.html">👤<br>Profile</a></div>
 
+<button id="installBtn" style="display:none;position:fixed;bottom:85px;right:15px;background:#16a34a;color:white;border:none;padding:12px 18px;border-radius:30px;font-size:15px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.3);z-index:999;">📲 Install App</button>
+
 <script>
 function focusSearch(){
   let q = prompt("What do you want to search?\nWrite: jobs, notes, papers, scholarships");
@@ -92,6 +94,18 @@ function goSearch(){
   else if(q.includes("date")) location.href="date-sheet.html";
   else if(q.includes("current")) location.href="current-affairs.html";
   else if(q.includes("job")) location.href="jobs.html";
+}
+let installPrompt;
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault();
+  installPrompt = e;
+  document.getElementById('installBtn').style.display = 'block';
+});
+document.getElementById('installBtn').onclick = function(){
+  if(installPrompt) installPrompt.prompt();
+};
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js');
 }
 </script>
 </body></html>
