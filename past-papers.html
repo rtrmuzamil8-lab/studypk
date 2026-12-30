@@ -46,9 +46,9 @@ function openClass(cls){
   document.getElementById("classTitle").innerText = "Class " + cls + " Past Papers";
   let html = "";
   subjects[cls].forEach(function(name){
-    let link = "https://www.google.com/search?q=" + encodeURIComponent("Class " + cls + " " + name + " past paper 2024 Lahore Board");
+    let link = "https://www.google.com/search?q=" + encodeURIComponent("site:ilmkidunya.com Lahore Board Class " + cls + " " + name + " past paper");
     html += '<a class="subject" href="' + link + '" target="_blank">'
-          + '<span><b>' + name + '</b><small>Class ' + cls + ' • 2024 • Lahore Board</small></span>'
+          + '<span><b>' + name + '</b><small>Class ' + cls + ' • Lahore Board</small></span>'
           + '<span class="dl">View Paper ›</span></a>';
   });
   document.getElementById("subjectList").innerHTML = html;
