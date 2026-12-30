@@ -6,7 +6,7 @@
 <div class="top"><h2>📄 Past <span>Papers</span></h2><a href="index.html">🏠</a></div>
 
 <div id="classScreen" style="padding:15px 10px 90px;">
-  <p class="sub">Apni class select karo</p>
+  <p class="sub">Select your class</p>
   <div class="grid">
     <div class="card c1" onclick="openClass(9)"><div class="icon i1">📘</div>Class 9<small>Matric Part 1</small></div>
     <div class="card c2" onclick="openClass(10)"><div class="icon i2">📗</div>Class 10<small>Matric Part 2</small></div>
@@ -16,9 +16,9 @@
 </div>
 
 <div id="subjectScreen" style="display:none;padding:15px 10px 90px;">
-  <button onclick="goBack()" style="background:none;border:none;font-size:16px;cursor:pointer;padding:0 0 10px;">⬅ Wapis</button>
+  <button onclick="goBack()" style="background:none;border:none;font-size:16px;cursor:pointer;padding:0 0 10px;">⬅ Back</button>
   <h3 id="classTitle"></h3>
-  <p class="sub">Subject par click karo, paper khul jayega</p>
+  <p class="sub">Click a subject to open the paper</p>
   <div id="subjectList"></div>
 </div>
 
@@ -34,10 +34,10 @@
 
 <script>
 let subjects = {
-  9:  [["Urdu","urdu"],["English","english"],["Islamiat","islamiat"],["Physics","physics"],["Chemistry","chemistry"],["Biology","biology"],["Mathematics","mathematics"],["Computer Science","computer-science"],["Pak Studies","pakistan-studies"]],
-  10: [["Urdu","urdu"],["English","english"],["Islamiat","islamiat"],["Physics","physics"],["Chemistry","chemistry"],["Biology","biology"],["Mathematics","mathematics"],["Computer Science","computer-science"],["Pak Studies","pakistan-studies"]],
-  11: [["Urdu","urdu"],["English","english"],["Islamiat","islamiat"],["Physics","physics"],["Chemistry","chemistry"],["Biology","biology"],["Mathematics","mathematics"],["Computer Science","computer-science"]],
-  12: [["Urdu","urdu"],["English","english"],["Pak Studies","pakistan-studies"],["Physics","physics"],["Chemistry","chemistry"],["Biology","biology"],["Mathematics","mathematics"],["Computer Science","computer-science"]]
+  9:  ["Urdu","English","Islamiat","Tarjuma-tul-Quran","Physics","Chemistry","Biology","Mathematics","Computer Science","Pak Studies"],
+  10: ["Urdu","English","Islamiat","Tarjuma-tul-Quran","Physics","Chemistry","Biology","Mathematics","Computer Science","Pak Studies"],
+  11: ["Urdu","English","Islamiat","Physics","Chemistry","Biology","Mathematics","Computer Science","Economics","Civics"],
+  12: ["Urdu","English","Pak Studies","Physics","Chemistry","Biology","Mathematics","Computer Science","Economics","Civics"]
 };
 
 function openClass(cls){
@@ -45,12 +45,11 @@ function openClass(cls){
   document.getElementById("subjectScreen").style.display = "block";
   document.getElementById("classTitle").innerText = "Class " + cls + " Past Papers";
   let html = "";
-  subjects[cls].forEach(function(item){
-    let name = item[0], slug = item[1];
-        let link = "https://www.google.com/search?q=" + encodeURIComponent("Class " + cls + " " + name + " past paper 2024 Lahore Board");
+  subjects[cls].forEach(function(name){
+    let link = "https://www.google.com/search?q=" + encodeURIComponent("Class " + cls + " " + name + " past paper 2024 Lahore Board");
     html += '<a class="subject" href="' + link + '" target="_blank">'
           + '<span><b>' + name + '</b><small>Class ' + cls + ' • 2024 • Lahore Board</small></span>'
-          + '<span class="dl">Paper Dekho ›</span></a>';
+          + '<span class="dl">View Paper ›</span></a>';
   });
   document.getElementById("subjectList").innerHTML = html;
   window.scrollTo(0,0);
