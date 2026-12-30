@@ -3,28 +3,61 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Past Papers - StudyPK</title><link rel="stylesheet" href="style.css">
 </head><body>
-<div class="jhead"><a href="index.html" class="back">‹</a><div><h1>Past Papers</h1><p>Board Past Papers PDF</p></div><span class="bell">🔔 👤</span></div>
-<div class="searchrow jsearch"><input class="search" placeholder="🔍 Search past papers..."><button class="filter">⚙️</button></div>
-<div class="chips">
-<a class="chip active" target="_blank" href="https://www.google.com/search?q=Lahore+Board+Past+Papers+PDF">All</a>
-<a class="chip" target="_blank" href="https://www.google.com/search?q=Class+9+Past+Papers+Lahore+Board+PDF">Class 9</a>
-<a class="chip" target="_blank" href="https://www.google.com/search?q=Class+10+Past+Papers+Lahore+Board+PDF">Class 10</a>
-<a class="chip" target="_blank" href="https://www.google.com/search?q=Class+11+Past+Papers+Lahore+Board+PDF">Class 11</a>
-<a class="chip" target="_blank" href="https://www.google.com/search?q=Class+12+Past+Papers+Lahore+Board+PDF">Class 12</a>
+<div class="top"><h2>📄 Past <span>Papers</span></h2><a href="index.html">🏠</a></div>
+
+<div id="classScreen" style="padding:15px 10px 90px;">
+  <p class="sub">Apni class select karo</p>
+  <div class="grid">
+    <div class="card c1" onclick="openClass(9)"><div class="icon i1">📘</div>Class 9<small>Matric Part 1</small></div>
+    <div class="card c2" onclick="openClass(10)"><div class="icon i2">📗</div>Class 10<small>Matric Part 2</small></div>
+    <div class="card c3" onclick="openClass(11)"><div class="icon i3">📙</div>Class 11<small>Inter Part 1</small></div>
+    <div class="card c4" onclick="openClass(12)"><div class="icon i4">📕</div>Class 12<small>Inter Part 2</small></div>
+  </div>
 </div>
-<div class="row"><h3>Subjects</h3><a target="_blank" href="https://www.google.com/search?q=Class+12+Past+Papers+Lahore+Board+PDF">See All ›</a></div>
-<div class="grid">
-<a target="_blank" href="https://www.google.com/search?q=Physics+Class+12+Past+Paper+2025+Lahore+Board+PDF" class="card c1"><div class="icon i1">⚛️</div>Physics<small>2025 Paper</small></a>
-<a target="_blank" href="https://www.google.com/search?q=Chemistry+Class+12+Past+Paper+2025+Lahore+Board+PDF" class="card c2"><div class="icon i2">🧪</div>Chemistry<small>2025 Paper</small></a>
-<a target="_blank" href="https://www.google.com/search?q=Biology+Class+12+Past+Paper+2025+Lahore+Board+PDF" class="card c3"><div class="icon i3">🧬</div>Biology<small>2025 Paper</small></a>
-<a target="_blank" href="https://www.google.com/search?q=Math+Class+12+Past+Paper+2025+Lahore+Board+PDF" class="card c4"><div class="icon i4">➗</div>Math<small>2025 Paper</small></a>
-<a target="_blank" href="https://www.google.com/search?q=English+Class+12+Past+Paper+2025+Lahore+Board+PDF" class="card c5"><div class="icon i5">🔤</div>English<small>2025 Paper</small></a>
-<a target="_blank" href="https://www.google.com/search?q=Urdu+Class+12+Past+Paper+2025+Lahore+Board+PDF" class="card c6"><div class="icon i6">📖</div>Urdu<small>2025 Paper</small></a>
+
+<div id="subjectScreen" style="display:none;padding:15px 10px 90px;">
+  <button onclick="goBack()" style="background:none;border:none;font-size:16px;cursor:pointer;padding:0 0 10px;">⬅ Wapis</button>
+  <h3 id="classTitle"></h3>
+  <p class="sub">Subject par click karo, paper download ho jayega</p>
+  <div id="subjectList"></div>
 </div>
-<div class="row"><h3>Latest Past Papers</h3><a>See All ›</a></div>
-<div class="job"><div class="logo">⚛️</div><div class="jinfo"><b>Physics Class 12 - 2025</b> <span class="tag">LAHORE BOARD</span><p>Group 1 + Group 2 • PDF</p><div class="row"><span>⭐ 4.9</span><a class="apply" target="_blank" href="https://www.google.com/search?q=Physics+Class+12+Past+Paper+2025+Lahore+Board+PDF">Download →</a></div></div></div>
-<div class="job"><div class="logo">🧪</div><div class="jinfo"><b>Chemistry Class 12 - 2025</b> <span class="tag orange">LAHORE BOARD</span><p>Group 1 + Group 2 • PDF</p><div class="row"><span>⭐ 4.8</span><a class="apply" target="_blank" href="https://www.google.com/search?q=Chemistry+Class+12+Past+Paper+2025+Lahore+Board+PDF">Download →</a></div></div></div>
-<div class="job"><div class="logo">🧬</div><div class="jinfo"><b>Biology Class 12 - 2025</b> <span class="tag green">LAHORE BOARD</span><p>Group 1 + Group 2 • PDF</p><div class="row"><span>⭐ 4.9</span><a class="apply" target="_blank" href="https://www.google.com/search?q=Biology+Class+12+Past+Paper+2025+Lahore+Board+PDF">Download →</a></div></div></div>
-<div class="job"><div class="logo">➗</div><div class="jinfo"><b>Math Class 10 - 2025</b> <span class="tag blue">LAHORE BOARD</span><p>Group 1 + Group 2 • PDF</p><div class="row"><span>⭐ 4.7</span><a class="apply" target="_blank" href="https://www.google.com/search?q=Math+Class+10+Past+Paper+2025+Lahore+Board+PDF">Download →</a></div></div></div>
-<div class="nav"><a href="index.html">🏠<br>Home</a><a href="jobs.html">💼<br>Jobs</a><a href="scholarships.html">🎓<br>Scholarships</a><a href="notes.html">📓<br>Notes</a><a href="past-papers.html">📄<br>Papers</a></div>
+
+<div class="nav"><a href="index.html">🏠<br>Home</a><a href="jobs.html">💼<br>Jobs</a><a href="scholarships.html" class="mid">🎓</a><a href="notes.html">📖<br>Notes</a><a href="profile.html">👤<br>Profile</a></div>
+
+<style>
+.card{cursor:pointer;}
+.subject{display:flex;justify-content:space-between;align-items:center;background:white;border:1px solid #ddd;border-radius:12px;padding:15px;margin-bottom:10px;text-decoration:none;color:#111;}
+.subject b{font-size:16px;}
+.subject small{color:#666;display:block;}
+.dl{background:#16a34a;color:white;padding:8px 14px;border-radius:20px;font-size:14px;white-space:nowrap;}
+</style>
+
+<script>
+let subjects = {
+  9:  ["Urdu","English","Islamiat","Tarjuma-tul-Quran","Physics","Chemistry","Biology","Mathematics","Computer Science","Pak Studies"],
+  10: ["Urdu","English","Islamiat","Tarjuma-tul-Quran","Physics","Chemistry","Biology","Mathematics","Computer Science","Pak Studies"],
+  11: ["Urdu","English","Islamiat","Physics","Chemistry","Biology","Mathematics","Computer Science","Economics","Civics"],
+  12: ["Urdu","English","Pak Studies","Physics","Chemistry","Biology","Mathematics","Computer Science","Economics","Civics"]
+};
+
+function openClass(cls){
+  document.getElementById("classScreen").style.display = "none";
+  document.getElementById("subjectScreen").style.display = "block";
+  document.getElementById("classTitle").innerText = "Class " + cls + " Past Papers";
+  let html = "";
+  subjects[cls].forEach(function(sub){
+    let file = "papers/class" + cls + "-" + sub.toLowerCase().replaceAll(" ","-") + "-2024.pdf";
+    html += '<a class="subject" href="' + file + '" download>'
+          + '<span><b>' + sub + '</b><small>Class ' + cls + ' • 2024 Paper • PDF</small></span>'
+          + '<span class="dl">⬇ Download</span></a>';
+  });
+  document.getElementById("subjectList").innerHTML = html;
+  window.scrollTo(0,0);
+}
+
+function goBack(){
+  document.getElementById("subjectScreen").style.display = "none";
+  document.getElementById("classScreen").style.display = "block";
+}
+</script>
 </body></html>
