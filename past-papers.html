@@ -18,7 +18,7 @@
 <div id="subjectScreen" style="display:none;padding:15px 10px 90px;">
   <button onclick="goBack()" style="background:none;border:none;font-size:16px;cursor:pointer;padding:0 0 10px;">⬅ Wapis</button>
   <h3 id="classTitle"></h3>
-  <p class="sub">Subject par click karo, paper download ho jayega</p>
+  <p class="sub">Subject par click karo, paper khul jayega</p>
   <div id="subjectList"></div>
 </div>
 
@@ -46,10 +46,10 @@ function openClass(cls){
   document.getElementById("classTitle").innerText = "Class " + cls + " Past Papers";
   let html = "";
   subjects[cls].forEach(function(sub){
-    let file = "papers/class" + cls + "-" + sub.toLowerCase().replaceAll(" ","-") + "-2024.pdf";
-    html += '<a class="subject" href="' + file + '" download>'
-          + '<span><b>' + sub + '</b><small>Class ' + cls + ' • 2024 Paper • PDF</small></span>'
-          + '<span class="dl">⬇ Download</span></a>';
+    let link = "https://www.google.com/search?q=" + encodeURIComponent("Class " + cls + " " + sub + " past paper 2024 Lahore Board");
+    html += '<a class="subject" href="' + link + '" target="_blank">'
+          + '<span><b>' + sub + '</b><small>Class ' + cls + ' • 2024 • Lahore Board</small></span>'
+          + '<span class="dl">Paper Dekho ›</span></a>';
   });
   document.getElementById("subjectList").innerHTML = html;
   window.scrollTo(0,0);
